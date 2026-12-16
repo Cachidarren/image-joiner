@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Image Joiner — combine images horizontally or vertically</title>
+<meta name="description" content="Join two or more images into one, horizontally or vertically, right in your browser. Save as PNG or JPEG." />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316181d'/%3E%3Crect x='7' y='10' width='8' height='12' rx='2' fill='%234f6df5'/%3E%3Crect x='17' y='10' width='8' height='12' rx='2' fill='%23ffffff'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand"><span class="dot"></span>Image Joiner</div>
+    <span class="privacy">Runs entirely in your browser</span>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <aside class="panel" aria-label="Settings">
+    <input id="file-input" class="sr-only" type="file" accept="image/*" multiple />
+
+    <section class="block">
+      <div class="block-head">
+        <h2>Images</h2>
+        <span id="count" class="count">0</span>
+      </div>
+
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Add images">
+        <div class="dz-plus" aria-hidden="true">+</div>
+        <p class="dz-title">Drop images here</p>
+        <p class="dz-sub">or tap to browse · paste works too</p>
+      </div>
+
+      <div id="busy" class="busy" hidden><span class="spinner" aria-hidden="true"></span>Processing…</div>
+
+      <ul id="list" class="list" aria-label="Added images"></ul>
+      <p id="empty-list" class="muted small">No images yet — add two or more.</p>
+    </section>
+
+    <section class="block">
+      <h2>Direction</h2>
+      <div class="seg" role="group" aria-label="Join direction">
+        <button type="button" data-direction="horizontal" class="active" aria-pressed="true">Horizontal →</button>
+        <button type="button" data-direction="vertical" aria-pressed="false">Vertical ↓</button>
+      </div>
+
+      <h2 class="mt">Scaling</h2>
+      <div class="seg" role="group" aria-label="Scaling">
+        <button type="button" data-scale="fit" class="active" aria-pressed="true">Match largest</button>
+        <button type="button" data-scale="original" aria-pressed="false">Original sizes</button>
+      </div>
+      <p class="hint">Match largest keeps everything aligned by the biggest edge. Original keeps pixel sizes.</p>
+    </section>
+
+    <section class="block">
+      <h2>Spacing</h2>
+      <div class="row-between"><label for="gap">Gap</label><output id="gap-out" for="gap">0 px</output></div>
+      <input id="gap" type="range" min="0" max="200" step="1" value="0" />
+
+      <div class="row-between"><label for="pad">Padding</label><output id="pad-out" for="pad">0 px</output></div>
+      <input id="pad" type="range" min="0" max="120" step="1" value="0" />
+    </section>
+
+    <section class="block">
+      <h2>Background</h2>
+      <div class="row-between bg-row">
+        <input id="bg" type="color" value="#ffffff" aria-label="Background colour" />
+        <label class="check"><input id="transparent" type="checkbox" /> Transparent</label>
+      </div>
+      <p class="hint">Transparent applies to PNG only.</p>
+    </section>
+
+    <section class="block">
+      <h2>Export</h2>
+      <div class="row-between">
+        <label for="format">Format</label>
+        <select id="format">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+        </select>
+      </div>
+
+      <div id="quality-row" hidden>
+        <div class="row-between"><label for="quality">Quality</label><output id="quality-out" for="quality">92%</output></div>
+        <input id="quality" type="range" min="40" max="100" step="1" value="92" />
+      </div>
+
+      <button id="clear" class="btn ghost full" type="button" disabled>Clear all</button>
+    </section>
+  </aside>
+
+  <section class="preview" aria-label="Preview">
+    <div class="preview-head">
+      <div>
+        <h2>Preview</h2>
+        <p id="dims" class="muted small">No images yet</p>
+      </div>
+      <div class="preview-actions">
+        <button id="copy" class="btn ghost" type="button" disabled>Copy</button>
+        <button id="share" class="btn ghost" type="button" disabled>Share</button>
+        <button id="download" class="btn primary" type="button" disabled>Save image</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <canvas id="canvas" hidden></canvas>
+      <div id="overlay" class="overlay">
+        <div class="ov-icon" aria-hidden="true">▭ + ▭</div>
+        <p>Add two or more images to see the joined result.</p>
+      </div>
+    </div>
+
+    <p id="notice" class="notice" role="status"></p>
+    <p class="hint foot">Nothing is uploaded. Your images stay on this device.</p>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="layout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
