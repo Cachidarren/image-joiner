@@ -31,11 +31,17 @@
         <span id="count" class="count">0</span>
       </div>
 
-      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Add images">
+      <label id="dropzone" class="dropzone" for="file-input" role="button" tabindex="0" aria-label="Add images">
         <div class="dz-plus" aria-hidden="true">+</div>
         <p class="dz-title">Drop images here</p>
         <p class="dz-sub">or tap to browse · paste works too</p>
-      </div>
+      </label>
+
+      <p id="wx-hint" class="wx-hint" hidden>
+        File picking is limited in this in-app view.
+        <a href="https://cachidarren.github.io/image-joiner/" target="_blank" rel="noopener">Open in Chrome</a>
+        for full access.
+      </p>
 
       <div id="busy" class="busy" hidden><span class="spinner" aria-hidden="true"></span>Processing…</div>
 

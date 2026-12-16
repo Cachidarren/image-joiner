@@ -353,11 +353,6 @@
 
   var dropzone = $("dropzone");
 
-  dropzone.addEventListener("click", function (e) {
-    if (e.target.closest("button")) return;
-    $("file-input").click();
-  });
-
   dropzone.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -462,6 +457,15 @@
   });
 
   /* ---------- Init ---------- */
+
+  window.addEventListener("error", function (e) {
+    console.error(e.error || e.message);
+    toast("Something went wrong — try reloading.");
+  });
+
+  if (/; wv\)/i.test(navigator.userAgent)) {
+    $("wx-hint").hidden = false;
+  }
 
   renderList();
   syncOutputButtons();
